@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "a664ac4a80df5195a6e0a816eed61e4af4baddecbd49c6eeab82f9c0a7a516df",
       "source": {
-        "revision": "bacb841ed93c7f1980bd367b43717d4b42c2d987",
+        "revision": "d139c2e5b193b009b59fc4f7c2f8fea208d9face",
         "path": "README.md",
-        "sha256": "85fc7ffb2ef98b0bef8399c2790e8eb0a3117ac8acbe57a82b19cdd2ed4eb54e",
+        "sha256": "6b8d7fe3f8db08f960baa26bbeddb935e3fa72cb3f2ffd6c0d5db994b1762352",
         "authors": [
           "Paul Erdős"
         ],
         "locator": "Printed p. 219 (PDF page 25), final sentence of the paragraph discussing power-free polynomial values, above the paragraph on exponential and factorial sequences.",
-        "prior_credit": "Paul Erdős posed the specific quartic question in the cited 1965 chapter. The Erdős Problems index lists it as the third question of Problem 978."
+        "prior_credit": "Erdős asked whether the quartic takes infinitely many squarefree values. Theorem 1.1 and its application on page 3 of the September 2026 preprint by OpenAI give positive density for this quartic. The companion Lean development formalizes the general density theorem."
       },
       "reading": {
         "en": {
