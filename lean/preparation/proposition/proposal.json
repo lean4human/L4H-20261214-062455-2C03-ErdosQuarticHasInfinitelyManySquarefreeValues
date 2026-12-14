@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does $n^4 + 2$ take infinitely many distinct squarefree values as $n$ ranges over the nonnegative integers?",
+      "id": "en-statement",
+      "lean_fragment": "{n : ℕ | Squarefree (n ^ 4 + 2)}.Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当 $n$ 遍历非负整数时，$n^4 + 2$ 是否取到无穷多个不同的无平方因子值？",
+      "id": "zh-statement",
+      "lean_fragment": "{n : ℕ | Squarefree (n ^ 4 + 2)}.Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer is squarefree if no square $p^2$ of a prime $p$ divides it.",
+      "id": "en-squarefree",
+      "lean_fragment": "Squarefree (n ^ 4 + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "如果任何素数 $p$ 的平方 $p^2$ 都不整除一个正整数，就称这个正整数无平方因子。",
+      "id": "zh-squarefree",
+      "lean_fragment": "Squarefree (n ^ 4 + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d139c2e5b193b009b59fc4f7c2f8fea208d9face",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the infinitude of nonnegative inputs yielding squarefree values. Fourth powers plus two increase strictly on those inputs, so a proof or disproof answers the question about distinct values.",
+      "credit": "Paul Erdős raised the question in print in 1953 and returned to it in 1965. OpenAI’s September 2026 preprint gives an affirmative answer by proving positive density among positive integer inputs. Its companion Lean development formalizes the general density theorem.",
+      "motivation": "Erdős singled out fourth powers plus two as a test case for whether a fixed quartic polynomial can take infinitely many squarefree values.",
+      "statement": "Does $n^4 + 2$ take infinitely many distinct squarefree values as $n$ ranges over the nonnegative integers?",
+      "title": "Erdős Problem 978 on Infinitely Many Squarefree Values of Fourth Powers Plus Two"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题断言产生无平方因子值的非负整数输入有无穷多个。四次幂加二在这些输入上严格递增，因此证明或否证这一命题都能回答关于不同取值的原问。",
+      "credit": "保罗·厄尔德什于一九五三年在论文中提出此问，并在一九六五年重述。OpenAI 于二〇二六年九月发表的预印本证明，产生无平方因子值的正整数输入具有正密度，从而给出肯定答案。配套的 Lean 开发形式化了一般密度定理。",
+      "motivation": "厄尔德什以四次幂加二为例，追问一个指定的四次多项式能否取到无穷多个无平方因子值。",
+      "statement": "当 $n$ 遍历非负整数时，$n^4 + 2$ 是否取到无穷多个不同的无平方因子值？",
+      "title": "厄尔德什第 978 题中的四次幂加二能否取无穷多个无平方因子值"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-062455-2C03-ErdosQuarticHasInfinitelyManySquarefreeValues",
+  "review_scope": {
+    "boundary_cases": "零给出 2，且 2 无平方因子。加入或移除这一个取值不改变无穷性。全部取值至少为 2，所以平方因子定义适用于每个输入。",
+    "correspondence": {
+      "conclusion": "Lean 集合的无穷性与不同的合格取值有无穷多个等价。其否定等价于合格取值只有有限多个，因此两个验证方向都回答这个是非问。",
+      "correspondence": "对应 Formal Conjectures 固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 中 Erdos978.erdos_978.parts.iii 第 108 行。冻结文件采用同一命题表达式。KaTeX 0.19.1 严格渲染核对双语题面及定义，四种公式的 MathML 分别一致。",
+      "definitions": "两种语言都以素数平方的整除性定义正整数的无平方因子性质。自然数中的非单位除数大于一且有素因子，所以排除非单位的平方整除与排除素数平方整除等价。",
+      "hypotheses": "命题固定一个多项式 n⁴+2，在非负整数上求值，题面和目标都没有附加条件。2026 年预印本定理 1.1 的不可约性和局部条件是应用证明时要核对的事实。",
+      "reviewer": "site-review-SRFmPIj9jm8GNRqHKSaTgWfsL7BS9SYdaKLN8-JfW-g",
+      "scope": "只涵盖 E978 第三问对指定四次式的无穷性提问。前两问的一般多项式结论、合格输入具有正密度的加强结论，以及 1981 年对四次多项式的广泛讨论分别属于其他问题或文献背景。",
+      "source_statement": "1953 年印本第 425 页末句说「I have also not been able to prove, for example, that n⁴+2 is squarefree for infinitely many n.」1965 年印本第 219 页在讨论 k−2 次幂后重述「I cannot show that n⁴ + 2 represents infinitely many squarefree numbers.」两句均据 PDF 影像核读，分别从输入和取值角度表述同一问题。"
+    },
+    "dependencies": "冻结目标依赖 Mathlib 的自然数算术、Squarefree 和 Set.Infinite。固定的上游通用定理以及预印本属于已有解答资料，目标的语义对应只用自然数上严格递增和平方因子的初等性质。",
+    "domains": "Lean 的 ℕ 包含零。正整数版本与非负整数版本只差输入零。若从整数求值来读原文，四次幂是偶函数，负输入与其绝对值给出同一取值。",
+    "nonvacuity": "输入 1 给出无平方因子的 3，输入 2 给出可被 3 的平方整除的 18。成员资格有正反两种实例，命题询问整个集合的无穷性。",
+    "preparer": "site-publication-d139c2e5b193b009b59fc4f7c2f8fea208d9face",
+    "reviewer": "site-review-SRFmPIj9jm8GNRqHKSaTgWfsL7BS9SYdaKLN8-JfW-g",
+    "source_sha256": "6b8d7fe3f8db08f960baa26bbeddb935e3fa72cb3f2ffd6c0d5db994b1762352",
+    "target_digest": "a664ac4a80df5195a6e0a816eed61e4af4baddecbd49c6eeab82f9c0a7a516df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 219 (PDF page 25), final sentence of the paragraph discussing power-free polynomial values, above the paragraph on exponential and factorial sequences.",
+    "path": "README.md",
+    "prior_credit": "Erdős asked whether the quartic takes infinitely many squarefree values. Theorem 1.1 and its application on page 3 of the September 2026 preprint by OpenAI give positive density for this quartic. The companion Lean development formalizes the general density theorem.",
+    "revision": "d139c2e5b193b009b59fc4f7c2f8fea208d9face",
+    "sha256": "6b8d7fe3f8db08f960baa26bbeddb935e3fa72cb3f2ffd6c0d5db994b1762352"
+  },
+  "source_digest": "6b8d7fe3f8db08f960baa26bbeddb935e3fa72cb3f2ffd6c0d5db994b1762352",
+  "sources": {
+    "README.md": {
+      "sha256": "6b8d7fe3f8db08f960baa26bbeddb935e3fa72cb3f2ffd6c0d5db994b1762352"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n{n : ℕ | Squarefree (n ^ 4 + 2)}.Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "a664ac4a80df5195a6e0a816eed61e4af4baddecbd49c6eeab82f9c0a7a516df"
+  },
+  "target_id": "proposition"
+}

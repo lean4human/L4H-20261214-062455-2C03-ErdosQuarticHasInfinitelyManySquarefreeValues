@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原文用 n 而未在末句重新声明起点。取正整数或从零开始只差一个取值，若纳入负整数，偶次幂保证不会增加取值种类。",
+      "clause": "en-statement",
+      "conclusion": "证明集合无穷就证明合格值无穷，证明该集合无穷性的否定就证明合格值集合有限。单射使这两个方向都与作者的四次式原问一致。",
+      "definitions": "集合推导式先计算自然数 n 的四次幂加二，再以 Mathlib 的 Squarefree 选取合格输入。其像正好是英文题面所指的无平方因子值。",
+      "dependencies": "以 import Mathlib 提供自然数算术、Squarefree 和集合无穷性的定义。输入和值的转换依赖四次幂在 ℕ 上严格递增。",
+      "hypotheses": "英文题面把 n 的范围明确为非负整数，与 Lean 的 ℕ 一致。1953 年前一句讨论素数处的多项式取值，四次式所在末句的量词是 n。",
+      "nonvacuity": "例如 n=1 时取值为 3，属于无平方因子值。n=2 时取值为 18，含平方因子 9。无穷性需要关于整个输入域的论证。",
+      "quantifiers": "无穷多个不同的值等价于无穷多个合格输入。对任意自然数 m<n，有 m⁴+2<n⁴+2，所以一个值至多对应一个非负输入。",
+      "scope_and_credit": "对应 Erdős 1953 年第 425 页的末句、1965 年第 219 页的重述以及 E978 第三问。OpenAI 预印本给出其肯定解答，正密度属于更强结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 取值 2，恰好是非负输入域相对正整数域增加的取值。整域中 n 与 −n 给出相同的值。",
+      "clause": "zh-statement",
+      "conclusion": "中文和英文都在问存在无穷多个不同的合格值。集合无穷性的正反两种结论分别给出原问的肯定或否定答案。",
+      "definitions": "「四次幂加二」与 n ^ 4 + 2 一致，「无平方因子」对应对这个自然数取值应用 Squarefree。",
+      "dependencies": "Lean 冻结目标使用 Mathlib，题面只涉及固定表达式和集合无穷性。双语公式使用指定 KaTeX 严格渲染后逐式核对。",
+      "hypotheses": "题面固定 n⁴+2，未量化任意四次式。预印本应用中的次数、不可约性和局部可容许性都由这个固定多项式本身满足。",
+      "nonvacuity": "n=1 和 n=2 分别给出合格值 3 和含平方因子 9 的值 18，说明题面与冻结集合保留了实际的整除约束。",
+      "quantifiers": "中文的「遍历非负整数」指定输入域，「无穷多个不同的」修饰输出值。Lean 对输入集合取无穷性，利用严格递增可等价地对值集合取无穷性。",
+      "scope_and_credit": "题面归功于保罗·厄尔德什，同版管理引文列出 1953 年出处、1965 年重述及 1981 年背景。解答归功于 2026 年预印本及配套形式化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零是合法输入，但对应取值为 2。零和单位一均不在多项式值域内，其定义约定不影响成员资格。",
+      "clause": "en-squarefree",
+      "conclusion": "对每个 n，Squarefree (n ^ 4 + 2) 成立恰好当不存在素数的平方整除该取值，给出英文题面所需的成员资格。",
+      "definitions": "自然数上的 Squarefree 排除非单位的平方整除。每个大于一的自然数有素因子，且素数本身是非单位，两个定义互相推出。",
+      "dependencies": "Mathlib 的 Squarefree 在 ℕ 上与素数平方表述等价，所需算术事实是非单位自然数有素因子，以及平方保持整除关系。",
+      "hypotheses": "英文定义作用于正整数。冻结目标中 n 是自然数，n⁴+2 至少为 2，因而每一个待判断的值都在该定义域内。",
+      "nonvacuity": "值 2 与 3 都是素数，所以均通过谓词。值 18 因为 3² 整除而被排除，这同时检验了谓词的两个方向。",
+      "quantifiers": "英文的 no square of a prime 对每个素数 p 排除 p² 整除。若某个非单位的平方整除该值，其任一素因子的平方也会整除该值。",
+      "scope_and_credit": "这是 Erdős 第三问所用的 squarefree 性质。预印本第 2 页的 k 次幂无因子定义在次数四、k 等于二时恰好给出同一性质。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "输入零仍给出正值 2。正、非负或整数输入的起点处理都保留原问关于不同合格值无穷性的含义。",
+      "clause": "zh-squarefree",
+      "conclusion": "中文的整除否定方向和 Lean 的 Squarefree 谓词一致。在输入 2 处都因素数平方 9 整除值 18 而判为不合格。",
+      "definitions": "中文以正整数是否被素数平方整除定义无平方因子。Lean 的非单位平方判据在自然数取值上捕捉同样的性质。",
+      "dependencies": "冻结定义调用 Mathlib 的自然数 Squarefree。指定 KaTeX 将中文的 p 与 p² 分别渲染成与英文一致的变量和平方。",
+      "hypotheses": "中文定义要求被判断的数为正。n 遍历非负整数，恒有 n⁴+2≥2，故没有额外的正性假设待写入目标。",
+      "nonvacuity": "固定四次式既有符合定义的值 2 和 3，也有不符合定义的值 18，定义排除的是实际出现的平方因子。",
+      "quantifiers": "「任何素数 p 的平方都不整除」逐个排除所有素数的平方。若某个非单位 d 的平方整除，取 d 的素因子便得到违反中文定义的素数。",
+      "scope_and_credit": "定义覆盖四次式所需的二次幂情形。Erdős 原问以此性质描述值，OpenAI 的一般书面定理在四次时采用同一指数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b075e78ebb72a0a91bd7f0defcfb18d01f26dd77e9b6e083d3a1b800cb706a7d",
+  "repository": "lean4human/L4H-20261214-062455-2C03-ErdosQuarticHasInfinitelyManySquarefreeValues",
+  "reviewer_operation": "site-review-SRFmPIj9jm8GNRqHKSaTgWfsL7BS9SYdaKLN8-JfW-g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已按影像核对 Paul Erdős 1953 年印本第 425 页（PDF 第 10 页）末句与 1965 年印本第 219 页（PDF 第 25 页）多项式讨论的段末。1953 年明说 n⁴+2 对无穷多个 n 是无平方因子数，表述为作者尚未能证明的命题。1965 年说作者不能证明 n⁴+2 表示无穷多个无平方因子数，将它作为 k−2 次幂问题的特例。E978 索引列第三问，固定登记的 Lean 第 108 行表述相同。1981 年印本第 178 页讨论从三次推广至四次的困难，管理引文把它列为背景。1953 年引文的 sourceYear 可由该论文核对，1965 年来源定位准确。两个版本里的表述支持站内的开放问题形式和登记，数论、研究论文及 Erdős 问题标签与出处及归属一致。OpenAI 署名的 2026 年 9 月 24 日预印本第 2 页定理 1.1 和第 3 页的专门应用给出完整的肯定答案。定理按正整数输入 1≤n≤X 计数，合格输入有正自然密度，并由严格递增得到无穷多个不同取值。四次式关于素数 2 满足 Eisenstein 判别法，次数为四。零处取值 2 排除固定的奇素数平方，一处取值 3 排除固定因子 4。管理引文据此把论文登记为 written-proof，并把固定提交 adc7f124 的 OAI.QuarticPowerFree.allDegrees 第 144 至 149 行作为一般密度结果的形式化归功。站内题目形式仍反映原文提问。",
+  "source_digest": "6b8d7fe3f8db08f960baa26bbeddb935e3fa72cb3f2ffd6c0d5db994b1762352",
+  "target_id": "proposition"
+}

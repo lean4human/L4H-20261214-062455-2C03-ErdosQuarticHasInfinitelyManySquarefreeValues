@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a664ac4a80df5195a6e0a816eed61e4af4baddecbd49c6eeab82f9c0a7a516df",
-      "source": {
-        "revision": "d139c2e5b193b009b59fc4f7c2f8fea208d9face",
-        "path": "README.md",
-        "sha256": "6b8d7fe3f8db08f960baa26bbeddb935e3fa72cb3f2ffd6c0d5db994b1762352",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 219 (PDF page 25), final sentence of the paragraph discussing power-free polynomial values, above the paragraph on exponential and factorial sequences.",
-        "prior_credit": "Erdős asked whether the quartic takes infinitely many squarefree values. Theorem 1.1 and its application on page 3 of the September 2026 preprint by OpenAI give positive density for this quartic. The companion Lean development formalizes the general density theorem."
-      },
       "reading": {
         "en": {
           "statement": "Does $n^4 + 2$ take infinitely many distinct squarefree values as $n$ ranges over the nonnegative integers?",
@@ -35,7 +23,43 @@
           "title": "厄尔德什第 978 题中的四次幂加二能否取无穷多个无平方因子值",
           "value": "这一形式化为证明或否证厄尔德什四次多项式的无平方因子值无穷性提供了精确的目标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零给出 2，且 2 无平方因子。加入或移除这一个取值不改变无穷性。全部取值至少为 2，所以平方因子定义适用于每个输入。",
+        "correspondence": {
+          "conclusion": "Lean 集合的无穷性与不同的合格取值有无穷多个等价。其否定等价于合格取值只有有限多个，因此两个验证方向都回答这个是非问。",
+          "correspondence": "对应 Formal Conjectures 固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 中 Erdos978.erdos_978.parts.iii 第 108 行。冻结文件采用同一命题表达式。KaTeX 0.19.1 严格渲染核对双语题面及定义，四种公式的 MathML 分别一致。",
+          "definitions": "两种语言都以素数平方的整除性定义正整数的无平方因子性质。自然数中的非单位除数大于一且有素因子，所以排除非单位的平方整除与排除素数平方整除等价。",
+          "hypotheses": "命题固定一个多项式 n⁴+2，在非负整数上求值，题面和目标都没有附加条件。2026 年预印本定理 1.1 的不可约性和局部条件是应用证明时要核对的事实。",
+          "reviewer": "site-review-SRFmPIj9jm8GNRqHKSaTgWfsL7BS9SYdaKLN8-JfW-g",
+          "scope": "只涵盖 E978 第三问对指定四次式的无穷性提问。前两问的一般多项式结论、合格输入具有正密度的加强结论，以及 1981 年对四次多项式的广泛讨论分别属于其他问题或文献背景。",
+          "source_statement": "1953 年印本第 425 页末句说「I have also not been able to prove, for example, that n⁴+2 is squarefree for infinitely many n.」1965 年印本第 219 页在讨论 k−2 次幂后重述「I cannot show that n⁴ + 2 represents infinitely many squarefree numbers.」两句均据 PDF 影像核读，分别从输入和取值角度表述同一问题。"
+        },
+        "dependencies": "冻结目标依赖 Mathlib 的自然数算术、Squarefree 和 Set.Infinite。固定的上游通用定理以及预印本属于已有解答资料，目标的语义对应只用自然数上严格递增和平方因子的初等性质。",
+        "domains": "Lean 的 ℕ 包含零。正整数版本与非负整数版本只差输入零。若从整数求值来读原文，四次幂是偶函数，负输入与其绝对值给出同一取值。",
+        "evidence": {
+          "audit_sha256": "c4b1926165fa2378e59b00e84aa53ba86333fb721d38c43bb56ccc242ccebdb2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b075e78ebb72a0a91bd7f0defcfb18d01f26dd77e9b6e083d3a1b800cb706a7d"
+        },
+        "nonvacuity": "输入 1 给出无平方因子的 3，输入 2 给出可被 3 的平方整除的 18。成员资格有正反两种实例，命题询问整个集合的无穷性。",
+        "preparer": "site-publication-d139c2e5b193b009b59fc4f7c2f8fea208d9face",
+        "reviewer": "site-review-SRFmPIj9jm8GNRqHKSaTgWfsL7BS9SYdaKLN8-JfW-g",
+        "source_sha256": "6b8d7fe3f8db08f960baa26bbeddb935e3fa72cb3f2ffd6c0d5db994b1762352",
+        "target_digest": "a664ac4a80df5195a6e0a816eed61e4af4baddecbd49c6eeab82f9c0a7a516df"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 219 (PDF page 25), final sentence of the paragraph discussing power-free polynomial values, above the paragraph on exponential and factorial sequences.",
+        "path": "README.md",
+        "prior_credit": "Erdős asked whether the quartic takes infinitely many squarefree values. Theorem 1.1 and its application on page 3 of the September 2026 preprint by OpenAI give positive density for this quartic. The companion Lean development formalizes the general density theorem.",
+        "revision": "d139c2e5b193b009b59fc4f7c2f8fea208d9face",
+        "sha256": "6b8d7fe3f8db08f960baa26bbeddb935e3fa72cb3f2ffd6c0d5db994b1762352"
+      },
+      "state": "ready",
+      "target_digest": "a664ac4a80df5195a6e0a816eed61e4af4baddecbd49c6eeab82f9c0a7a516df"
     }
   }
 }
