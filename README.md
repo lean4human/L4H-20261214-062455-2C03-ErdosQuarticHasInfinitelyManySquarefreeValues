@@ -1,3 +1,19 @@
+# Erdős Problem 978 on Infinitely Many Squarefree Values of Fourth Powers Plus Two
+
+## Original statement
+
+Does $n^4 + 2$ take infinitely many distinct squarefree values as $n$ ranges over the nonnegative integers?
+
+## Source or original work
+
+Paul Erdős, Some Recent Advances and Current Problems in Number Theory, Lectures on Modern Mathematics, vol. III, Wiley, 1965, printed p. 219, final sentence of the paragraph on power-free polynomial values.
+
+## Definitions and assumptions
+
+A positive integer is squarefree if no square $p^2$ of a prime $p$ divides it.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
