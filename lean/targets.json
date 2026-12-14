@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-062455-2C03-ErdosQuarticHasInfinitelyManySquarefreeValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a664ac4a80df5195a6e0a816eed61e4af4baddecbd49c6eeab82f9c0a7a516df",
+      "source": {
+        "revision": "bacb841ed93c7f1980bd367b43717d4b42c2d987",
+        "path": "README.md",
+        "sha256": "85fc7ffb2ef98b0bef8399c2790e8eb0a3117ac8acbe57a82b19cdd2ed4eb54e",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 219 (PDF page 25), final sentence of the paragraph discussing power-free polynomial values, above the paragraph on exponential and factorial sequences.",
+        "prior_credit": "Paul Erdős posed the specific quartic question in the cited 1965 chapter. The Erdős Problems index lists it as the third question of Problem 978."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does $n^4 + 2$ take infinitely many distinct squarefree values as $n$ ranges over the nonnegative integers?",
+          "title": "Erdős Problem 978 on Infinitely Many Squarefree Values of Fourth Powers Plus Two",
+          "value": "The formal statement gives a precise target for proving or refuting infinitude of the squarefree values of Erdős’s quartic."
+        },
+        "zh": {
+          "statement": "当 $n$ 遍历非负整数时，$n^4 + 2$ 是否取到无穷多个不同的无平方因子值？",
+          "title": "厄尔德什第 978 题中的四次幂加二能否取无穷多个无平方因子值",
+          "value": "这一形式化为证明或否证厄尔德什四次多项式的无平方因子值无穷性提供了精确的目标。"
+        }
+      }
+    }
+  }
 }
